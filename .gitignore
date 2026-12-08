@@ -1,0 +1,14 @@
+target/
+data/
+*.mv.db
+*.trace.db
+.env
+ai-service/.env
+/application.properties
+application-local.properties
+ai-service/.venv/
+ai-service/__pycache__/
+ai-service/**/__pycache__/
+ai-service/data/
+*.py[cod]
+.idea/

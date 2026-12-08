@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rainwater Assessment Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container py-5">
+
+    <a href="/" class="navbar-brand fw-bold text-decoration-none">💧 Hydro Rain Guard</a>
+
+    <h1 class="mb-4">Assessment Results</h1>
+
+    <div class="card p-4 mb-4">
+        <h4 th:text="${submittedForm.assessmentName}"></h4>
+        <p>
+            Location:
+            <span th:text="${submittedForm.city}"></span>
+        </p>
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-md-6">
+            <div class="card p-4 h-100">
+                <h5>Annual Harvestable Water</h5>
+                <h2 th:text="${#numbers.formatDecimal(
+                    calculationResult.annualHarvestableLitres, 1, 'COMMA', 2, 'POINT')}">
+                </h2>
+                <p>Litres per year</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-4 h-100">
+                <h5>Daily Average Potential</h5>
+                <h2 th:text="${#numbers.formatDecimal(
+                    calculationResult.dailyAverageLitres, 1, 'COMMA', 2, 'POINT')}">
+                </h2>
+                <p>Litres per day</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-4 h-100">
+                <h5>Runoff Coefficient</h5>
+                <h2 th:text="${calculationResult.runoffCoefficient}"></h2>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-4 h-100">
+                <h5>Net Annual Collection Estimate</h5>
+                <h2 th:text="${#numbers.formatDecimal(
+                    calculationResult.netAnnualCollectionLitres, 1, 'COMMA', 2, 'POINT')}">
+                </h2>
+                <p>Litres per year after assumed first-flush allowance</p>
+            </div>
+        </div>
+        <div class="col-md-6" th:if="${calculationResult.estimatedSavingsLitres != null}">
+            <div class="card p-4 h-100"><h5>Potential demand coverage</h5><h2 th:text="${#numbers.formatDecimal(calculationResult.estimatedSavingsLitres,1,'COMMA',0,'POINT')}"></h2><p>Litres/year (capped at provided annual demand)</p></div>
+        </div>
+
+    </div>
+
+    <div class="card p-4 mt-4"><h5>Method and assumptions</h5><p th:text="${calculationResult.formula}"></p><p>Runoff coefficient: <strong th:text="${calculationResult.runoffCoefficient}"></strong>. First flush: assumed one 1 mm event. This is an annual planning estimate, not a forecast or measured supply.</p></div>
+
+    <div class="mt-4"><h2 class="h4">Solution comparison</h2><p class="text-secondary">Capacities and costs require design dimensions and verified local pricing; no unsupported recommendations are made.</p><div class="row g-3"><div class="col-lg-4" th:each="solution : ${solutions}"><div class="card p-4 h-100"><span class="eyebrow" th:text="${solution.status}"></span><h3 class="h5 mt-2" th:text="${solution.name}"></h3><p><strong>Capacity:</strong> <span th:text="${solution.capacityLitres}"></span></p><p><strong>Cost:</strong> <span th:text="${solution.costRange}"></span></p><p><strong>Advantages:</strong> <span th:text="${solution.advantages}"></span></p><p><strong>Limitations:</strong> <span th:text="${solution.limitations}"></span></p><p class="mb-0"><strong>Suitability:</strong> <span th:text="${solution.suitability}"></span></p></div></div></div></div>
+
+    <div class="card p-4 mt-4">
+        <h5>Input Summary</h5>
+        <p>Roof area: <span th:text="${submittedForm.roofArea}"></span> m²</p>
+        <p>Roof type: <span th:text="${submittedForm.roofType}"></span></p>
+        <p>Annual rainfall: <span th:text="${submittedForm.annualRainfall}"></span> mm</p>
+        <p>Soil type: <span th:text="${submittedForm.soilType}"></span></p>
+        <p>Available area: <span th:text="${submittedForm.openArea}"></span> m²</p>
+        <p>Water table depth: <span th:text="${submittedForm.waterTableDepth}"></span> m</p>
+    </div>
+
+    <div class="mt-4">
+        <a th:href="@{/assessment}" class="btn btn-primary">
+            New Assessment
+        </a>
+
+        <a th:href="@{/}" class="btn btn-outline-secondary">
+            Home
+        </a>
+        <a href="/history" class="btn btn-outline-success">History</a>
+        <a th:href="@{'/report/' + ${assessmentId}}" class="btn btn-success">Open downloadable report</a>
+        <a th:href="@{'/api/assessments/' + ${assessmentId} + '/report'}" class="btn btn-outline-success">Download HTML report</a>
+        <a href="/assistant" class="btn btn-outline-primary">Ask AI assistant</a>
+    </div>
+
+</div>
+
+</body>
+</html>

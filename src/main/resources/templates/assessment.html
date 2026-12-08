@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>New Assessment | Hydro Rain Guard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar bg-white border-bottom">
+    <div class="container py-2">
+        <a class="navbar-brand fw-bold" href="/">
+            💧 Hydro Rain Guard
+        </a>
+    </div>
+</nav>
+
+<main class="container py-5">
+
+    <div class="mb-4">
+        <span class="eyebrow">NEW ASSESSMENT</span>
+        <h1 class="fw-bold mt-2">Tell us about your building</h1>
+        <p class="text-secondary">
+            Enter the basic details to assess your rainwater harvesting potential.
+        </p>
+    </div>
+
+    <div class="water-card">
+
+        <form th:action="@{/assessment}"
+              th:object="${assessmentForm}"
+              method="post">
+
+            <div class="row g-4">
+
+                <div class="col-12"><div class="alert alert-info mb-0">Enter known inputs. Runoff defaults are transparent roof-material assumptions; soil and groundwater details support only preliminary comparison.</div></div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Assessment name</label>
+                    <input type="text"
+                           th:field="*{assessmentName}"
+                           class="form-control"
+                           placeholder="My home"
+                           required>
+                    <div class="text-danger small mt-1"
+                         th:if="${#fields.hasErrors('assessmentName')}"
+                         th:errors="*{assessmentName}"></div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">City</label>
+                    <input type="text"
+                           th:field="*{city}"
+                           class="form-control"
+                           placeholder="Pune"
+                           required>
+                    <div class="text-danger small mt-1"
+                         th:if="${#fields.hasErrors('city')}"
+                         th:errors="*{city}"></div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Roof area (m²)</label>
+                    <input type="number"
+                           th:field="*{roofArea}"
+                           class="form-control"
+                           min="1"
+                           step="0.1"
+                           required>
+                    <div class="text-danger small mt-1"
+                         th:if="${#fields.hasErrors('roofArea')}"
+                         th:errors="*{roofArea}"></div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Roof material</label>
+                    <select th:field="*{roofType}"
+                            class="form-select"
+                            required>
+                        <option value="">Select roof type</option>
+                        <option value="RCC">RCC</option>
+                        <option value="Metal">Metal</option>
+                        <option value="Tile">Tile</option>
+                        <option value="Asphalt">Asphalt</option>
+                        <option value="Green">Green roof</option>
+                    </select>
+                    <div class="text-danger small mt-1"
+                         th:if="${#fields.hasErrors('roofType')}"
+                         th:errors="*{roofType}"></div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Annual rainfall (mm)</label>
+                    <input type="number"
+                           th:field="*{annualRainfall}"
+                           class="form-control"
+                           min="1"
+                           step="0.1"
+                           required>
+                    <div class="text-danger small mt-1"
+                         th:if="${#fields.hasErrors('annualRainfall')}"
+                         th:errors="*{annualRainfall}"></div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Runoff coefficient (optional override, 0–1)</label>
+                    <input type="number" th:field="*{runoffCoefficient}" class="form-control" min="0" max="1" step="0.01" placeholder="Use roof material default">
+                    <div class="form-text">Leave blank to use the documented roof-material default.</div>
+                    <div class="text-danger small" th:if="${#fields.hasErrors('runoffCoefficient')}" th:errors="*{runoffCoefficient}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Daily water demand (litres, optional)</label>
+                    <input type="number" th:field="*{dailyDemandLitres}" class="form-control" min="0" step="1" placeholder="For estimated annual demand coverage">
+                    <div class="form-text">If supplied, annual demand, capped water availability and an illustrative two-day tank capacity are shown.</div>
+                    <div class="text-danger small" th:if="${#fields.hasErrors('dailyDemandLitres')}" th:errors="*{dailyDemandLitres}"></div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Soil type</label>
+                    <select th:field="*{soilType}"
+                            class="form-select"
+                            required>
+                        <option value="">Select soil type</option>
+                        <option value="Sandy">Sandy</option>
+                        <option value="Loamy">Loamy</option>
+                        <option value="Silty">Silty</option>
+                        <option value="Clay">Clay</option>
+                    </select>
+                    <div class="text-danger small mt-1"
+                         th:if="${#fields.hasErrors('soilType')}"
+                         th:errors="*{soilType}"></div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Available open area (m²)</label>
+                    <input type="number"
+                           th:field="*{openArea}"
+                           class="form-control"
+                           min="0"
+                           step="0.1"
+                           required>
+                    <div class="text-danger small mt-1"
+                         th:if="${#fields.hasErrors('openArea')}"
+                         th:errors="*{openArea}"></div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Water table depth (m)</label>
+                    <input type="number"
+                           th:field="*{waterTableDepth}"
+                           class="form-control"
+                           min="0"
+                           step="0.1"
+                           required>
+                    <div class="text-danger small mt-1"
+                         th:if="${#fields.hasErrors('waterTableDepth')}"
+                         th:errors="*{waterTableDepth}"></div>
+                </div>
+
+            </div>
+
+            <div class="d-flex gap-3 mt-4">
+
+                <a href="/" class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-success">
+                    Submit assessment →
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>

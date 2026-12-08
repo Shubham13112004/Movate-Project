@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hydro Rain Guard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white border-bottom">
+  <div class="container py-2">
+    <a class="navbar-brand fw-bold" href="/">💧 Hydro Rain Guard</a>
+    <div class="ms-auto d-flex flex-wrap gap-2"><a class="btn btn-outline-success btn-sm" href="/history">History</a><a class="btn btn-outline-success btn-sm" href="/rainfall">Rainfall</a><a class="btn btn-outline-success btn-sm" href="/assistant">AI assistant</a><a class="btn btn-outline-success btn-sm" href="/knowledge">Knowledge base</a></div>
+  </div>
+</nav>
+<main>
+  <section class="hero">
+    <div class="container py-5">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <span class="eyebrow">SMART WATER PLANNING</span>
+          <h1 class="display-4 fw-bold mt-3">
+            Plan smarter.<br>
+            <span class="green">Save water.</span>
+          </h1>
+          <p class="lead text-secondary mt-3">Estimate your rooftop rainwater potential and explore practical harvesting solutions for your building.</p>
+          <a class="btn btn-success btn-lg mt-3" href="/assessment">Start an assessment <span aria-hidden="true">→</span></a>
+          <p class="small text-secondary mt-3">Simple estimates. Transparent assumptions. Better planning.</p>
+        </div>
+        <div class="col-lg-5">
+          <div class="water-card">
+            <div class="roof-illustration">🏠</div>
+            <div class="card-caption">YOUR ROOFTOP · YOUR WATER PLAN</div>
+            <div class="mini-stats row g-2 mt-3">
+              <div class="col-6"><div class="stat"><span>Saved assessments</span><strong th:text="${#lists.size(assessments)}">0</strong></div></div>
+              <div class="col-6"><div class="stat"><span>AI status</span><strong>Check assistant</strong></div></div>
+            </div>
+            <div class="progress-label mt-3"><span>Water planning begins here</span><span>01</span></div>
+            <div class="progress"><div class="progress-bar bg-success" style="width:22%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="container pb-5"><div class="row g-3"><div class="col-md-4"><a class="feature d-block text-decoration-none text-reset" href="/assessment"><span class="number">01 · PLANNING</span><h3>New assessment</h3><p>Calculate a transparent rooftop rainwater estimate.</p></a></div><div class="col-md-4"><a class="feature d-block text-decoration-none text-reset" href="/rainfall"><span class="number">02 · DATA</span><h3>Analyze rainfall CSV</h3><p>Summarize uploaded historical rainfall data.</p></a></div><div class="col-md-4"><a class="feature d-block text-decoration-none text-reset" href="/assistant"><span class="number">03 · APPLIED AI</span><h3>Ask the water assistant</h3><p>Use OpenRouter with assessment context and controlled tools.</p></a></div></div></section>
+  <section class="container py-5" id="how-it-works">
+    <div class="text-center mb-4">
+      <span class="eyebrow">THREE SIMPLE STEPS</span>
+      <h2 class="fw-bold mt-2">Plan your rainwater system</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="feature"><span class="number">01</span><h3>Describe your roof</h3><p>Enter roof size, material, rainfall and site details.</p></div></div>
+      <div class="col-md-4"><div class="feature"><span class="number">02</span><h3>Understand your potential</h3><p>See estimated runoff, harvestable water and recharge potential.</p></div></div>
+      <div class="col-md-4"><div class="feature"><span class="number">03</span><h3>Compare solutions</h3><p>Explore suitable structures and a simple cost estimate.</p></div></div>
+    </div>
+  </section>
+  <section class="footer-note py-4"><div class="container text-center small text-secondary">HYDRO RAIN GUARD · A student-built water planning project</div></section>
+</main>
+</body>
+</html>
